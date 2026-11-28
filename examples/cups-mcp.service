@@ -1,0 +1,33 @@
+# Example systemd unit: run as a dedicated user with almost no access. Adjust paths, user and addresses.
+[Unit]
+Description=cups-mcp (print, uploads)
+After=network-online.target cups.service
+Wants=network-online.target
+
+[Service]
+User=cups-mcp
+Group=cups-mcp
+Environment=MCP_PORT=8710 MCP_PATH=/mcp
+# Public hostname(s) your reverse proxy / tunnel uses (needed for the Host/Origin checks):
+Environment=MCP_PUBLIC_HOST=mcp.example.com
+Environment=HOME=/tmp
+# Optional: Environment=MCP_PRINTER=Office_Printer
+# Remote CUPS: Environment=CUPS_SERVER=printserver.lan:631
+EnvironmentFile=/etc/cups-mcp/s3.env
+ExecStart=/opt/cups-mcp/venv/bin/cups-mcp --http
+Restart=on-failure
+
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+
+[Install]
+WantedBy=multi-user.target
