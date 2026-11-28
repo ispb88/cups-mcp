@@ -28,7 +28,21 @@ Formatted documents (HTML, Markdown, Word) aren't converted: the client makes a 
 | `print_file_data` | Print a small file sent inline (tiny files only) |
 
 Every print tool takes the same options: `copies`, `duplex`, `page_ranges`, `paper`, `quality`,
-`scaling` (`auto`, `fit`, `fill`, `none`), `ppi`, and `options` for anything else the printer accepts.
+`scaling`, `ppi`, and `options` for anything else the printer accepts.
+
+`scaling` is CUPS's `print-scaling` option, passed through unchanged:
+
+| Value | Effect |
+|---|---|
+| `auto` | The printer chooses between fit and fill, depending on the document and page |
+| `auto-fit` | Shrink to fit only if it's bigger than the page |
+| `fit` | Scale to fit the page, keeping proportions |
+| `fill` | Fill the page, cropping what doesn't fit |
+| `none` | No scaling: actual size (the image's own resolution, or `ppi` if given) |
+
+Left unset, the printer's default applies. Images then often print at their stored resolution, which can
+come out small; to change that for everything printed to a queue, set the default in CUPS, e.g.
+`lpadmin -p Office_Printer -o print-scaling-default=fit`.
 
 ## Install
 

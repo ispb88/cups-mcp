@@ -261,9 +261,10 @@ def print_bytes(raw: bytes, title: str, printer: str | None, copies: int, duplex
 
 PRINT_OPTIONS_DOC = """
     Print options (all optional): copies, duplex, page_ranges ("1-3,5"), paper, quality, printer;
-    scaling: auto (shrink only if too big), fit (fit the page, keep proportions), fill (fill the
-      page, crop overflow), none (actual size). Usually fit for photos and screenshots, and
-      left unset (printer default) for documents;
+    scaling (CUPS print-scaling): auto (the printer chooses fit or fill), auto-fit (shrink to fit
+      only if too big), fit (fit the page, keep proportions), fill (fill the page, crop overflow),
+      none (actual size: the image's own resolution, or ppi). Unset: the printer's default. Use
+      fit for photos and screenshots unless the user wants another size;
     ppi: override an image's resolution;
     options: other CUPS options such as {"InputSlot": "Manual", "number-up": "2"}; printer_options
       lists what the printer accepts."""
@@ -305,7 +306,7 @@ def printer_options(printer: str | None = None) -> str:
         allowed = rx.replace("|", " ") if re.fullmatch(r"[\w| -]+", rx) else "(" + {"[3-6]": "3-6", r"\d{1,4}": "number"}.get(rx, "text") + ")"
         lines.append(f"  {key}: {allowed}" + (f"   ({STANDARD_HELP[key]})" if key in STANDARD_HELP else ""))
     lines += ["", "Also direct arguments: copies, duplex, page_ranges, paper, quality, "
-              "scaling (auto|fit|fill|none), ppi."]
+              "scaling (CUPS print-scaling: auto|auto-fit|fit|fill|none), ppi."]
     return "\n".join(lines)
 
 
@@ -352,7 +353,7 @@ def print_text(
     page_ranges: str | None = None,
     paper: Literal["Letter", "Legal", "A4"] | None = None,
     quality: Literal["Draft", "Normal", "High"] | None = None,
-    scaling: Literal["auto", "fit", "fill", "none"] | None = None,
+    scaling: Literal["auto", "auto-fit", "fit", "fill", "none"] | None = None,
     ppi: int | None = None,
     options: dict[str, str] | None = None,
     printer: str | None = None,
@@ -376,7 +377,7 @@ def print_file_data(
     page_ranges: str | None = None,
     paper: Literal["Letter", "Legal", "A4"] | None = None,
     quality: Literal["Draft", "Normal", "High"] | None = None,
-    scaling: Literal["auto", "fit", "fill", "none"] | None = None,
+    scaling: Literal["auto", "auto-fit", "fit", "fill", "none"] | None = None,
     ppi: int | None = None,
     options: dict[str, str] | None = None,
     printer: str | None = None,
@@ -460,7 +461,7 @@ def print_file(
     page_ranges: str | None = None,
     paper: Literal["Letter", "Legal", "A4"] | None = None,
     quality: Literal["Draft", "Normal", "High"] | None = None,
-    scaling: Literal["auto", "fit", "fill", "none"] | None = None,
+    scaling: Literal["auto", "auto-fit", "fit", "fill", "none"] | None = None,
     ppi: int | None = None,
     options: dict[str, str] | None = None,
     printer: str | None = None,
