@@ -32,13 +32,13 @@ Every print tool takes the same options: `copies`, `duplex`, `page_ranges`, `pap
 
 ## Install
 
-Needs Linux with CUPS, Python 3.11+, and the libcups development headers (or your distro's
-`python-pycups` package).
+Needs Linux with CUPS, and Python 3.11+. Installing builds `pycups`, so it also needs a C compiler and the CUPS
+development headers (`libcups2-dev` on Debian/Ubuntu; included with the `cups` package on Arch).
 
 ```sh
-python -m venv venv && venv/bin/pip install .
-venv/bin/cups-mcp               # stdio, for local clients
-venv/bin/cups-mcp --http        # HTTP on 127.0.0.1:8710/mcp
+pipx install cups-mcp          # or: uv tool install cups-mcp
+cups-mcp                       # stdio, for local clients
+cups-mcp --http                # HTTP on 127.0.0.1:8710/mcp
 ```
 
 For a local client that starts servers itself:
@@ -47,7 +47,7 @@ For a local client that starts servers itself:
 {
   "mcpServers": {
     "printer": {
-      "command": "/path/to/venv/bin/cups-mcp",
+      "command": "cups-mcp",
       "env": { "MCP_PRINTER": "Office_Printer" }
     }
   }
