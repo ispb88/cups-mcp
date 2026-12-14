@@ -83,12 +83,11 @@ def check_printer(printer: str, conn: "cups.Connection") -> None:
 
 
 def default_printer(conn: "cups.Connection | None" = None) -> str:
-    if os.environ.get("MCP_PRINTER"):
-        return os.environ["MCP_PRINTER"]
+    """The printer used when none is named: the CUPS default, else the first printer."""
     conn = conn or cups_conn()
     name = cups_call(conn.getDefault) or next(iter(sorted(cups_call(conn.getPrinters))), None)
     if not name:
-        raise ToolError(f"no printer configured in {cups_server()} (set MCP_PRINTER or a CUPS default)")
+        raise ToolError(f"no printer configured in {cups_server()} (name one, or set a CUPS default)")
     return name
 
 
@@ -277,7 +276,7 @@ def list_printers() -> str:
     printers = cups_call(conn.getPrinters)
     if not printers:
         return f"No printers in {cups_server()}."
-    default = os.environ.get("MCP_PRINTER") or cups_call(conn.getDefault)
+    default = default_printer(conn)
     states = {3: "idle", 4: "printing", 5: "stopped"}
     lines = []
     for name, a in sorted(printers.items()):

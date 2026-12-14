@@ -11,7 +11,6 @@ Environment=MCP_PORT=8710 MCP_PATH=/mcp
 # Public hostname(s) your reverse proxy / tunnel uses (needed for the Host/Origin checks):
 Environment=MCP_PUBLIC_HOST=mcp.example.com
 Environment=HOME=/tmp
-# Optional: Environment=MCP_PRINTER=Office_Printer
 # Remote CUPS: Environment=CUPS_SERVER=printserver.lan:631
 EnvironmentFile=/etc/cups-mcp/s3.env
 ExecStart=/opt/cups-mcp/venv/bin/cups-mcp --http

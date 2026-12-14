@@ -61,8 +61,7 @@ For a local client that starts servers itself:
 {
   "mcpServers": {
     "printer": {
-      "command": "cups-mcp",
-      "env": { "MCP_PRINTER": "Office_Printer" }
+      "command": "cups-mcp"
     }
   }
 }
@@ -77,12 +76,14 @@ To run it permanently over HTTP, see `examples/cups-mcp.service` and "Connecting
 | `MCP_PORT`, `MCP_PATH` | `8710`, `/mcp` | HTTP listener (always 127.0.0.1) |
 | `MCP_PUBLIC_HOST` | – | Public hostname(s) in front of it, comma-separated |
 | `MCP_ALLOWED_ORIGINS` | – | Extra browser origins allowed to call it, comma-separated, e.g. `https://app.example.com` |
-| `MCP_PRINTER` | CUPS default, else first printer | |
 | `CUPS_SERVER` | local CUPS | A CUPS server on another machine, e.g. `printserver.lan:631` (also `CUPS_USER`, `CUPS_ENCRYPTION`) |
 | `MCP_CUPS_PASSWORD` | – | Password for a CUPS server that asks for one (with `CUPS_USER`) |
 | `MCP_MAX_MB` | `32` | Largest file accepted for printing, in MiB |
 | `MCP_MAX_COPIES` | `10` | Most copies allowed in one print job |
 | `S3_ENDPOINT_URL`, `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_ADDRESSING_STYLE` | – , `us-east-1`, …, `auto` | Upload storage; see `examples/s3.env.example` |
+
+Without a printer named in the request, it prints to the CUPS default printer (set it with
+`lpadmin -d <printer>`), else the first printer.
 
 To print through CUPS on another machine, that server must accept remote clients (`cupsctl --remote-any`,
 or `Listen`/`Allow` in `cupsd.conf`). If it requires a login, set `CUPS_USER` and `MCP_CUPS_PASSWORD`

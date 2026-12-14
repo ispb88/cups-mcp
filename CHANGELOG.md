@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+
+- `MCP_PRINTER` is removed. Name a printer in each print tool's `printer` argument; without one, the
+  CUPS default printer is used, else the first printer.
+
 ## 0.1.1
 
 - `scaling` now offers all of CUPS's `print-scaling` values: `auto-fit` was added.
